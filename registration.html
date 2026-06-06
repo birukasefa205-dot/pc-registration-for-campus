@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Your PC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h3 class="p">💻 PC Registration</h3>
+    <br>
+    <div class="form">
+        <h2 style="color:dodgerblue; margin-bottom:5px;">📋 Register Your PC</h2>
+        <p style="color:#777; font-size:14px; margin-bottom:20px; text-align:center;">Fill in the details below to register your device</p>
+
+        <?php if (!empty($_GET['success'])): ?>
+            <div class="msg-success">✅ Your PC has been registered successfully!</div>
+        <?php endif; ?>
+        <?php if (!empty($_GET['error'])): ?>
+            <div class="msg-error">
+                <?php
+                    $err = $_GET['error'];
+                    if ($err === 'duplicate') echo '⚠️ A device with this serial number is already registered.';
+                    elseif ($err === 'upload') echo '⚠️ Photo upload failed. Please try again.';
+                    elseif ($err === 'phone') echo '⚠️ Please enter a valid phone number for contact.';
+                    else echo '⚠️ Something went wrong. Please try again.';
+                ?>
+            </div>
+        <?php endif; ?>
+
+        <form method="post" action="save.php" enctype="multipart/form-data" style="width:100%;">
+            <input type="text" name="fullname" placeholder="Full Name" required><br><br>
+            <input type="text" name="model" placeholder="PC Model (e.g., Dell Inspiron 15)" required><br><br>
+            <input type="text" name="department" placeholder="Department (e.g., Computer Science)"><br><br>
+            <input type="tel" name="phone_number" placeholder="Phone Number (e.g., +251912345678)" required><br><br>
+            <input type="text" name="student_id" placeholder="Student ID with batch (e.g., 2024/16)" required><br><br>
+            <input type="text" name="serial_no" placeholder="Serial Number (on your PC sticker)" required><br><br>
+            <label style="font-size:13px; color:#666; padding-left:5px;">Upload a photo of your PC or yourself:</label><br><br>
+            <input type="file" name="photo" accept="image/*" required><br><br>
+            <button class="btns" type="submit">✅ Register Now</button>
+        </form>
+
+        <br>
+        <a href="home.html" style="color:dodgerblue;">← Back to Home</a>
+    </div>
+
+    <footer style="margin-top:30px; padding:20px; text-align:center; background-color:#f0f0f0; border-top:1px solid #ccc;">
+        <p>&copy; 2026 PC Registration. All rights reserved.</p>
+    </footer>
+</body>
+</html>
